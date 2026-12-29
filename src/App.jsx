@@ -1,7 +1,14 @@
 
 import { useEffect, useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
+import GamePage from "./pages/GamePage";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -21,16 +28,28 @@ function App() {
   };
 
   return (
-    <div className={`app ${theme}`}>
-      <Navbar
-        theme={theme}
-        toggleTheme={toggleTheme}
-        search={search}
-        setSearch={setSearch}
-      />
+    <BrowserRouter>
+      <div className={`app ${theme}`}>
+        <Navbar
+          theme={theme}
+          toggleTheme={toggleTheme}
+          search={search}
+          setSearch={setSearch}
+        />
 
-      <Home search={search} />
-    </div>
+        <Routes>
+          <Route
+            path="/"
+            element={<Home search={search} />}
+          />
+
+          <Route
+            path="/games/:gameId"
+            element={<GamePage />}
+          />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 

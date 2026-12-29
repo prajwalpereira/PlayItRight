@@ -587,3 +587,95 @@ button {
     padding: 22px;
   }
 }
+
+
+/* Game Landing Page */
+
+.game-page {
+  padding-top: 35px;
+  padding-bottom: 70px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 35px;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.game-page-header {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.game-page-icon {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 55px;
+}
+
+.game-page-header h1 {
+  font-size: 42px;
+  margin: 12px 0;
+  color: var(--text);
+}
+
+.game-page-header p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.game-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.game-option-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 8px;
+}
+
+.game-option-card > svg {
+  color: var(--accent);
+}
+
+.game-option-card h2 {
+  color: var(--text);
+  margin: 18px 0 10px;
+}
+
+.game-option-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.game-option-card .primary-button {
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .game-options {
+    grid-template-columns: 1fr;
+  }
+
+  .game-page-header h1 {
+    font-size: 32px;
+  }
+}

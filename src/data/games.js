@@ -2,6 +2,7 @@
 export const games = [
   {
     id: 1,
+    slug: "sudoku",
     name: "Sudoku",
     category: "Number Puzzle",
     description: "Fill the grid using logic and numbers.",
@@ -11,6 +12,7 @@ export const games = [
   },
   {
     id: 2,
+    slug: "queens",
     name: "Queens",
     category: "Logic Puzzle",
     description: "Place queens while following the rules.",
@@ -20,6 +22,7 @@ export const games = [
   },
   {
     id: 3,
+    slug: "minesweeper",
     name: "Minesweeper",
     category: "Strategy",
     description: "Find hidden mines using number clues.",
@@ -29,6 +32,7 @@ export const games = [
   },
   {
     id: 4,
+    slug: "2048",
     name: "2048",
     category: "Number Puzzle",
     description: "Combine tiles to reach 2048.",
@@ -38,6 +42,7 @@ export const games = [
   },
   {
     id: 5,
+    slug: "wordle",
     name: "Wordle",
     category: "Word Puzzle",
     description: "Guess the hidden five-letter word.",
@@ -47,6 +52,7 @@ export const games = [
   },
   {
     id: 6,
+    slug: "nonogram",
     name: "Nonogram",
     category: "Logic Puzzle",
     description: "Reveal pictures using number clues.",
