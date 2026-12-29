@@ -9,6 +9,7 @@ import {
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import GamePage from "./pages/GamePage";
+import LearnPage from "./pages/LearnPage";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -46,6 +47,11 @@ function App() {
           <Route
             path="/games/:gameId"
             element={<GamePage />}
+          />
+
+          <Route
+            path="/games/:gameId/learn"
+            element={<LearnPage />}
           />
         </Routes>
       </div>

@@ -679,3 +679,137 @@ button {
     font-size: 32px;
   }
 }
+
+
+/* Learning Page */
+
+.learn-page {
+  padding-top: 35px;
+  padding-bottom: 70px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.learn-header {
+  padding: 35px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.learn-header h1 {
+  color: var(--text);
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.learn-header p {
+  color: var(--muted);
+}
+
+.learning-section {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.learning-section > p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.learning-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.learning-section-title svg {
+  color: var(--accent);
+}
+
+.learning-section-title h2 {
+  color: var(--text);
+  font-size: 23px;
+}
+
+.learning-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.learning-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.learning-number,
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  color: #171717;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.learning-card h3,
+.learning-step h3 {
+  color: var(--text);
+  margin: 15px 0 8px;
+}
+
+.learning-card p,
+.learning-step p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.learning-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.learning-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.learning-step h3 {
+  margin-top: 3px;
+}
+
+.learning-footer {
+  margin-top: 35px;
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.learning-footer h2 {
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.learning-footer p {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+@media (max-width: 700px) {
+  .learning-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .learn-header h1 {
+    font-size: 30px;
+  }
+}
