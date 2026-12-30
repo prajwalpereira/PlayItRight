@@ -10,6 +10,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import GamePage from "./pages/GamePage";
 import LearnPage from "./pages/LearnPage";
+import SudokuPractice from "./pages/SudokuPractice";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -53,7 +54,14 @@ function App() {
             path="/games/:gameId/learn"
             element={<LearnPage />}
           />
+
+          <Route
+            path="/games/sudoku/practice"
+            element={<SudokuPractice />}
+          />
         </Routes>
+
+        
       </div>
     </BrowserRouter>
   );

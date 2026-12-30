@@ -813,3 +813,309 @@ button {
     font-size: 30px;
   }
 }
+
+
+/* Sudoku Grid */
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: min(100%, 450px);
+  aspect-ratio: 1;
+  border: 2px solid var(--text);
+  background: var(--border);
+  gap: 1px;
+  margin: 25px auto;
+}
+
+.sudoku-cell {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: clamp(14px, 3vw, 22px);
+  font-weight: 600;
+  aspect-ratio: 1;
+}
+
+/* Thicker 3x3 box boundaries */
+
+.sudoku-cell:nth-child(3n) {
+  border-right: 2px solid var(--text);
+}
+
+.sudoku-cell:nth-child(9n) {
+  border-right: none;
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: 2px solid var(--text);
+}
+
+.fixed-cell {
+  color: var(--text);
+}
+
+.sudoku-container {
+  width: 100%;
+  max-width: 450px;
+  margin: 25px auto;
+}
+
+.sudoku-cell {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sudoku-cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.selected-cell {
+  background: var(--accent) !important;
+  color: #171717 !important;
+}
+
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.number-button {
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.number-button:hover {
+  background: var(--accent);
+  color: #171717;
+}
+
+.sudoku-cell:focus-visible,
+.number-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.sudoku-message {
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Sudoku Cell Highlights */
+
+.related-cell {
+  background: var(--surface-hover);
+}
+
+.matching-cell {
+  background: rgba(242, 201, 76, 0.25);
+  color: var(--accent);
+}
+
+.selected-cell {
+  background: var(--accent) !important;
+  color: #171717 !important;
+}
+
+/* Sudoku Controls */
+
+.sudoku-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.sudoku-controls button {
+  padding: 10px 22px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sudoku-controls button:hover:not(:disabled) {
+  background: var(--accent);
+  color: #171717;
+}
+
+.sudoku-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* Guided Sudoku Practice */
+
+.practice-page {
+  padding-top: 35px;
+  padding-bottom: 70px;
+}
+
+.practice-header {
+  margin-bottom: 30px;
+}
+
+.practice-header h1 {
+  color: var(--text);
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.practice-header p {
+  color: var(--muted);
+}
+
+.practice-progress {
+  max-width: 600px;
+  margin-bottom: 35px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.practice-instructions {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.lesson-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.practice-instructions h2 {
+  color: var(--text);
+  margin: 15px 0;
+}
+
+.practice-instructions > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.lesson-objective {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 25px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.lesson-objective svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.hint-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.hint-box {
+  padding: 13px;
+  margin-top: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.next-lesson-button {
+  display: inline-block;
+  margin-top: 25px;
+  border: none;
+  cursor: pointer;
+}
+
+.next-lesson-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.practice-board {
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+@media (max-width: 850px) {
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-board {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .practice-header h1 {
+    font-size: 29px;
+  }
+}
